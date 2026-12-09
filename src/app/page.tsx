@@ -2,14 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  LogOut,
-  Flame,
-  Dumbbell,
-  MessageSquare,
-  UserCheck,
-} from "lucide-react";
+import { LogOut, Flame, Dumbbell, MessageSquare } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
+import { ProfileEditor } from "@/components/ProfileEditor";
 import type { NavTab } from "@/types/recomp";
 
 export default function RecompHomePage() {
@@ -111,19 +106,7 @@ export default function RecompHomePage() {
 
         {activeTab === "profile" && (
           <section className="space-y-4">
-            <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4">
-              <div className="flex items-center gap-2 text-emerald-400 text-xs font-medium mb-1.5">
-                <UserCheck className="w-4 h-4" />
-                <span>Profile & Targets</span>
-              </div>
-              <h1 className="text-lg font-semibold text-white">
-                Targets & Sheet Configuration
-              </h1>
-              <p className="text-sm text-zinc-400 mt-1">
-                Your daily calorie, protein, and step targets plus connected
-                sheet status will appear here.
-              </p>
-            </div>
+            <ProfileEditor />
           </section>
         )}
       </main>
